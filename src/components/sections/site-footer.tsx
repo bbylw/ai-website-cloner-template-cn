@@ -129,18 +129,13 @@ export function SiteFooter() {
           <p className="text-xs text-muted-foreground">
             © 2026 JCodesMore · 本站为演示性质的社区落地页，商标与品牌素材归各自所有者所有。
           </p>
-          <div className="flex items-center gap-5">
-            <p className="font-mono text-xs text-muted-foreground">
-              Built with React + Vite + Tailwind CSS + shadcn/ui
-            </p>
-            <a
-              href="#top"
-              className="flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
-            >
-              回到顶部
-              <ArrowUp className="size-3.5" strokeWidth={1.75} aria-hidden />
-            </a>
-          </div>
+          <a
+            href="#top"
+            className="flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+          >
+            回到顶部
+            <ArrowUp className="size-3.5" strokeWidth={1.75} aria-hidden />
+          </a>
         </div>
       </div>
     </footer>
