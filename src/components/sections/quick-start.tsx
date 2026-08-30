@@ -3,13 +3,7 @@ import { AlertTriangle, CircleCheck } from 'lucide-react'
 import { CodeBlock } from '@/components/code-block'
 import { Reveal } from '@/components/reveal'
 import { Separator } from '@/components/ui/separator'
-import { quickStartSteps } from '@/lib/site-data'
-
-const prerequisites = [
-  'Node.js 24 或更高版本',
-  '一个 AI 编码代理（见下方支持的平台）',
-  '目标网站的公开网址',
-] as const
+import { prerequisites, quickStartSteps } from '@/lib/site-data'
 
 export function QuickStart() {
   return (
@@ -65,22 +59,23 @@ export function QuickStart() {
             <li key={step.title}>
               {i > 0 ? <Separator className="bg-border/60" /> : null}
               <Reveal className="py-6">
-                <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-sm text-primary">
+                {/* 序号占一列，描述与代码块对齐到第二列，避免写死缩进值 */}
+                <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
+                  <span className="font-mono text-sm leading-7 text-primary">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="text-lg font-semibold tracking-tight">
+                  <h3 className="text-lg leading-7 font-semibold tracking-tight">
                     {step.title}
                   </h3>
+                  <p className="col-start-2 leading-relaxed text-muted-foreground">
+                    {step.desc}
+                  </p>
+                  {step.command ? (
+                    <div className="col-start-2 mt-2">
+                      <CodeBlock code={step.command} label={step.lang} />
+                    </div>
+                  ) : null}
                 </div>
-                <p className="mt-2 pl-[3.25rem] leading-relaxed text-muted-foreground">
-                  {step.desc}
-                </p>
-                {step.command ? (
-                  <div className="mt-4 pl-0 sm:pl-[3.25rem]">
-                    <CodeBlock code={step.command} label={step.lang} />
-                  </div>
-                ) : null}
               </Reveal>
             </li>
           ))}

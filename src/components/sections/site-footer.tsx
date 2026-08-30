@@ -51,7 +51,7 @@ export function SiteFooter() {
               aria-label="GitHub 仓库"
               className="flex size-9 items-center justify-center rounded-lg border border-border/70 bg-background transition-colors hover:border-primary/40 hover:bg-secondary"
             >
-              <BrandIcon slug="github" label="GitHub" className="size-[18px]" />
+              <BrandIcon slug="github" size="md" />
             </a>
             <a
               href={DISCORD_URL}
@@ -60,7 +60,7 @@ export function SiteFooter() {
               aria-label="Discord 社区"
               className="flex size-9 items-center justify-center rounded-lg border border-border/70 bg-background transition-colors hover:border-primary/40 hover:bg-secondary"
             >
-              <BrandIcon slug="discord" label="Discord" className="size-[18px]" />
+              <BrandIcon slug="discord" size="md" />
             </a>
             <a
               href={VIDEO_URL}

@@ -19,13 +19,13 @@ export function CtaBand() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Button asChild size="lg" className="h-11 px-6 text-[15px]">
                 <a href={TEMPLATE_URL} target="_blank" rel="noreferrer">
-                  <BrandIcon slug="github" label="GitHub" />
+                  <BrandIcon slug="github" size="sm" />
                   使用此模板
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-11 px-6 text-[15px]">
                 <a href={DISCORD_URL} target="_blank" rel="noreferrer">
-                  <BrandIcon slug="discord" label="Discord" />
+                  <BrandIcon slug="discord" size="sm" />
                   加入社区
                 </a>
               </Button>

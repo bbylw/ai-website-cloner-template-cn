@@ -1,3 +1,6 @@
+import { Boxes, FileText, GitBranch, Paintbrush, ScanSearch } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+
 export const REPO_URL = 'https://github.com/JCodesMore/ai-website-cloner-template'
 export const TEMPLATE_URL = `${REPO_URL}/generate`
 export const LICENSE_URL = `${REPO_URL}/blob/master/LICENSE`
@@ -86,7 +89,7 @@ export const agents: Agent[] = [
   { name: 'Windsurf', icon: 'windsurf', url: 'https://codeium.com/windsurf' },
   {
     name: 'Gemini CLI',
-    icon: 'gemini',
+    icon: 'googlegemini',
     url: 'https://github.com/google-gemini/gemini-cli',
   },
   { name: 'Cline', icon: 'cline', url: 'https://github.com/cline/cline' },
@@ -120,7 +123,7 @@ export const stackItems: StackItem[] = [
     icon: 'nextdotjs',
     desc: 'App Router，React 19，TypeScript strict 严格模式',
   },
-  { name: 'shadcn/ui', icon: 'shadcn', desc: 'Radix 原语 + Tailwind CSS v4' },
+  { name: 'shadcn/ui', icon: 'shadcnui', desc: 'Radix 原语 + Tailwind CSS v4' },
   { name: 'Tailwind CSS v4', icon: 'tailwindcss', desc: 'oklch 设计令牌' },
   {
     name: 'Lucide React',
@@ -156,3 +159,78 @@ npm run check     # 运行 lint + typecheck + build`
 
 export const dockerCommands = `docker compose up app --build # 构建并运行应用
 docker compose up dev --build # 在 3001 端口以开发模式运行应用`
+
+export const prerequisites = [
+  'Node.js 24 或更高版本',
+  '一个 AI 编码代理（见下方支持的平台）',
+  '目标网站的公开网址',
+] as const
+
+export type PipelineStage = {
+  name: string
+  icon: LucideIcon
+  desc: string
+}
+
+export const pipelineStages: PipelineStage[] = [
+  {
+    name: '侦察',
+    icon: ScanSearch,
+    desc: '截图、提取设计令牌、交互扫描（滚动、点击、悬停、响应式）',
+  },
+  {
+    name: '基础搭建',
+    icon: Paintbrush,
+    desc: '更新字体、颜色、全局样式，下载所有资源',
+  },
+  {
+    name: '组件规范',
+    icon: FileText,
+    desc: '写出详细的规范文件（docs/research/components/），包含精确的 computed CSS 值、状态、行为和内容',
+  },
+  {
+    name: '并行构建',
+    icon: GitBranch,
+    desc: '在 git worktrees 中分派构建代理，每个区块或组件一个',
+  },
+  {
+    name: '组装与 QA',
+    icon: Boxes,
+    desc: '合并 worktrees，接入页面，对原站运行视觉差异比对',
+  },
+]
+
+export type Scenario = {
+  title: string
+  desc: string
+}
+
+export const useCases: Scenario[] = [
+  {
+    title: '平台迁移',
+    desc: '把你拥有的站点从 WordPress、Webflow 或 Squarespace 重建成现代的 Next.js 代码库。',
+  },
+  {
+    title: '丢失源码',
+    desc: '站点还在线，但仓库没了、开发者离职了，或技术栈老旧。用现代格式把代码找回来。',
+  },
+  {
+    title: '学习',
+    desc: '通过真实的代码，剖析生产站点如何实现特定布局、动画和响应式行为。',
+  },
+]
+
+export const notForCases: Scenario[] = [
+  {
+    title: '钓鱼或冒充',
+    desc: '本项目不得用于欺骗目的、冒充或任何违法活动。',
+  },
+  {
+    title: '把他人的设计据为己有',
+    desc: '商标、品牌素材和原创文案归其所有者所有。',
+  },
+  {
+    title: '违反服务条款',
+    desc: '有些站点明确禁止抓取或复制。请先确认。',
+  },
+]

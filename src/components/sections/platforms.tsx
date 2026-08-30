@@ -1,35 +1,7 @@
-import { useState } from 'react'
-
+import { BrandIcon } from '@/components/brand-icon'
 import { Reveal } from '@/components/reveal'
 import { Badge } from '@/components/ui/badge'
-import { agents, type Agent } from '@/lib/site-data'
-
-function AgentLogo({ agent }: { agent: Agent }) {
-  const [failed, setFailed] = useState(false)
-
-  if (failed) {
-    return (
-      <span
-        aria-hidden
-        className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-secondary font-mono text-sm font-semibold text-foreground/80"
-      >
-        {agent.name.charAt(0)}
-      </span>
-    )
-  }
-
-  return (
-    <img
-      src={`https://cdn.simpleicons.org/${agent.icon}/ffffff`}
-      alt=""
-      width={36}
-      height={36}
-      loading="lazy"
-      onError={() => setFailed(true)}
-      className="size-9 shrink-0 object-contain opacity-90"
-    />
-  )
-}
+import { agents } from '@/lib/site-data'
 
 export function Platforms() {
   return (
@@ -53,21 +25,27 @@ export function Platforms() {
               rel="noreferrer"
               className={
                 agent.recommended
-                  ? 'flex h-full items-center gap-4 rounded-xl border border-primary/40 bg-primary/10 p-4 transition-colors duration-200 hover:bg-primary/15'
-                  : 'flex h-full items-center gap-4 rounded-xl border border-border/70 bg-card p-4 transition-colors duration-200 hover:border-border hover:bg-secondary/60'
+                  ? 'group flex h-full items-center gap-4 rounded-xl border border-primary/40 bg-primary/10 p-4 transition-colors duration-200 hover:border-primary/60 hover:bg-primary/15'
+                  : 'group flex h-full items-center gap-4 rounded-xl border border-border/70 bg-card p-4 transition-colors duration-200 hover:border-primary/25 hover:bg-secondary/60'
               }
             >
-              <AgentLogo agent={agent} />
+              <BrandIcon
+                slug={agent.icon}
+                fallback={agent.name}
+                size="lg"
+                className="opacity-90 transition-opacity duration-200 group-hover:opacity-100"
+              />
               <span className="flex min-w-0 flex-col items-start gap-1">
                 <span className="truncate text-[15px] font-medium">
                   {agent.name}
                 </span>
+                {/* 两分支等高，卡片内的行数不一致时也不会错行 */}
                 {agent.recommended ? (
-                  <Badge className="bg-primary text-primary-foreground">
+                  <Badge className="min-h-5 bg-primary text-primary-foreground">
                     推荐 · Opus 5
                   </Badge>
                 ) : (
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="flex min-h-5 items-center font-mono text-xs text-muted-foreground">
                     支持
                   </span>
                 )}

@@ -1,5 +1,9 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+
+import { cn } from '@/lib/utils'
+
+const IO_SUPPORTED = typeof IntersectionObserver !== 'undefined'
 
 type RevealProps = {
   children: ReactNode
@@ -7,22 +11,38 @@ type RevealProps = {
   delay?: number
 }
 
-/** 滚动进入视口时淡入上移。语义：建立浏览节奏，引导注意力逐级展开。 */
+/**
+ * 滚动进入视口时淡入上移。用 IntersectionObserver + CSS 过渡实现，
+ * 不引入动画库；`prefers-reduced-motion` 由样式表统一降级。
+ */
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
-  const reduce = useReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
+  const [shown, setShown] = useState(!IO_SUPPORTED)
+
+  useEffect(() => {
+    const node = ref.current
+    if (!node || !IO_SUPPORTED) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShown(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.25 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{
-        duration: 0.6,
-        delay,
-        ease: [0.16, 1, 0.3, 1],
-      }}
+    <div
+      ref={ref}
+      className={cn('reveal', shown && 'reveal-in', className)}
+      style={delay ? { transitionDelay: `${delay}s` } : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
