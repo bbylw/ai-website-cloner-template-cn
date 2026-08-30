@@ -1,44 +1,12 @@
-import { Fragment } from 'react'
 import {
   ArrowDown,
   ChevronRight,
   CircleCheck,
-  FileText,
-  GitBranch,
-  ScanSearch,
-  Boxes,
-  Paintbrush,
 } from 'lucide-react'
+import { Fragment } from 'react'
 
 import { Reveal } from '@/components/reveal'
-
-const stages = [
-  {
-    name: '侦察',
-    icon: ScanSearch,
-    desc: '截图、提取设计令牌、交互扫描（滚动、点击、悬停、响应式）',
-  },
-  {
-    name: '基础搭建',
-    icon: Paintbrush,
-    desc: '更新字体、颜色、全局样式，下载所有资源',
-  },
-  {
-    name: '组件规范',
-    icon: FileText,
-    desc: '写出详细的规范文件（docs/research/components/），包含精确的 computed CSS 值、状态、行为和内容',
-  },
-  {
-    name: '并行构建',
-    icon: GitBranch,
-    desc: '在 git worktrees 中分派构建代理，每个区块或组件一个',
-  },
-  {
-    name: '组装与 QA',
-    icon: Boxes,
-    desc: '合并 worktrees，接入页面，对原站运行视觉差异比对',
-  },
-] as const
+import { pipelineStages } from '@/lib/site-data'
 
 export function HowItWorks() {
   return (
@@ -54,9 +22,9 @@ export function HowItWorks() {
         </Reveal>
 
         <div className="mt-12 flex flex-col lg:flex-row lg:items-stretch">
-          {stages.map((stage, i) => {
+          {pipelineStages.map((stage, i) => {
             const Icon = stage.icon
-            const last = i === stages.length - 1
+            const last = i === pipelineStages.length - 1
             return (
               <Fragment key={stage.name}>
                 <Reveal delay={i * 0.08} className="min-w-0 flex-1">

@@ -1,5 +1,5 @@
 import { Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { BrandIcon } from '@/components/brand-icon'
 import { BrandWordmark } from '@/components/brand'
@@ -9,6 +9,15 @@ import { REPO_URL, TEMPLATE_URL, navLinks } from '@/lib/site-data'
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
 
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
+
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
@@ -16,10 +25,7 @@ export function SiteHeader() {
           <BrandWordmark />
         </a>
 
-        <nav
-          aria-label="主导航"
-          className="hidden items-center gap-1 lg:flex"
-        >
+        <nav aria-label="主导航" className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -37,11 +43,9 @@ export function SiteHeader() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub 仓库"
-            className={
-              'hidden size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:flex'
-            }
+            className="hidden size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:flex"
           >
-            <BrandIcon slug="github" label="GitHub 仓库" className="size-5" />
+            <BrandIcon slug="github" size="md" />
           </a>
           <Button asChild size="lg" className="hidden sm:inline-flex">
             <a href={TEMPLATE_URL} target="_blank" rel="noreferrer">
@@ -53,6 +57,7 @@ export function SiteHeader() {
             size="icon-lg"
             className="lg:hidden"
             aria-expanded={open}
+            aria-controls="mobile-nav"
             aria-label={open ? '关闭菜单' : '打开菜单'}
             onClick={() => setOpen((v) => !v)}
           >
@@ -63,8 +68,9 @@ export function SiteHeader() {
 
       {open ? (
         <nav
+          id="mobile-nav"
           aria-label="移动端导航"
-          className="border-t border-border/60 bg-background px-4 pb-4 lg:hidden"
+          className="animate-in fade-in-0 slide-in-from-top-2 border-t border-border/60 bg-background px-4 pb-4 duration-200 lg:hidden motion-reduce:animate-none"
         >
           <ul className="mx-auto flex max-w-7xl flex-col py-2">
             {navLinks.map((link) => (
@@ -86,7 +92,7 @@ export function SiteHeader() {
               </Button>
               <Button asChild variant="outline" className="flex-1">
                 <a href={REPO_URL} target="_blank" rel="noreferrer">
-                  <BrandIcon slug="github" label="GitHub" />
+                  <BrandIcon slug="github" />
                   GitHub
                 </a>
               </Button>

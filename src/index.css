@@ -39,6 +39,7 @@
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
     --color-card: var(--card);
+    --color-inset: var(--inset);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
     --radius-sm: calc(var(--radius) * 0.6);
@@ -57,6 +58,8 @@
     --foreground: oklch(0.975 0.005 285.8);
     --card: oklch(0.19 0.006 285.823);
     --card-foreground: oklch(0.975 0.005 285.8);
+    /* 比 card 更深的嵌入表面：代码块、终端、终端态容器 */
+    --inset: oklch(0.16 0.005 285.823);
     --popover: oklch(0.195 0.006 285.823);
     --popover-foreground: oklch(0.975 0.005 285.8);
     --primary: oklch(0.765 0.177 163.223);
@@ -94,13 +97,41 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
+    /* 粘顶头部高 4rem，锚点跳转时留出余量，避免标题被遮挡 */
+    scroll-padding-top: 5rem;
     }
   body {
     @apply bg-background text-foreground antialiased;
     text-rendering: optimizeLegibility;
     }
   ::selection {
-    background: oklch(0.765 0.177 163.223 / 30%);
+    background: color-mix(in oklch, var(--primary) 30%, transparent);
+    }
+
+  /* 键盘焦点：只覆盖原生链接，组件内部各自的 focus-visible 样式优先 */
+  a:focus-visible {
+    @apply rounded-sm outline-2 outline-offset-2 outline-ring;
+    }
+
+  /* 暗色界面的滚动条：细窄、低对比，悬浮时才提亮 */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+    }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+    }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border: 2px solid var(--color-background);
+    border-radius: 9999px;
+    }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted-foreground);
     }
 }
 
@@ -115,6 +146,26 @@
   to { transform: translateY(38vh); opacity: 0.1; }
 }
 
+/* 入场：首屏元素加载即播放，配合 .anim-enter-delay 做错落 */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 打字机：逐字符展开宽度。--typed-length 由组件按字符数注入。 */
+@keyframes typing {
+  from { width: 0; }
+  to { width: var(--typed-length, 100%); }
+}
+
+.anim-enter {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-enter-delay {
+  animation-delay: 0.15s;
+}
+
 .anim-caret {
   animation: caret-blink 1.1s steps(1) infinite;
 }
@@ -124,10 +175,36 @@
   will-change: transform;
 }
 
+.anim-typing {
+  animation: var(--typed-anim, none);
+  will-change: width;
+}
+
+/* 滚动入场：由 <Reveal> 切换 .reveal-in */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-caret,
-  .anim-scan {
+  .anim-scan,
+  .anim-typing,
+  .anim-enter {
     animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
   html {
     scroll-behavior: auto;
