@@ -144,3 +144,16 @@ oxlint 目前有 **3 条警告**，来自 shadcn 生成的文件同时导出组�
 
 - 改依赖后要跑 `bun install` 更新 `bun.lock`，否则 CI 的 `--frozen-lockfile` 会失败
 - `dist/` 已被 `.gitignore` 忽略；`public/` 下的产物（含 `images/optimized`）必须提交
+
+## 同步上游
+
+上游仓库为 [JCodesMore/ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template)，
+默认分支 `master`（本仓库为 `main`），当前同步至 v0.6.2。上游更新时按以下范围同步：
+
+1. `README.md`（简体中文翻译）、`CHANGELOG.md`、`LICENSE`、`SECURITY.md`
+2. `.agents/skills/clone-website/`（canonical 技能与检查参考）、`.claude/commands/clone-website.md`
+3. `src/lib/site-data.ts` 中的文案、平台、技术栈、流水线、项目结构与命令
+4. `.github/` 模板与 Docker 配置；CI 分支与包管理器需适配本仓库（`main` + Bun）
+
+保留的本地化差异：Vite 单页落地页架构、Bun/oxlint 工具链、本地化品牌 SVG、
+多尺寸优化图片、无页脚技术栈署名，以及不随上游移除的中文 README。

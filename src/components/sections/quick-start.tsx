@@ -18,7 +18,7 @@ export function QuickStart() {
               快速开始
             </h2>
             <p className="mt-4 max-w-[42ch] leading-relaxed text-muted-foreground">
-              六步跑通完整流程。基础克隆构建完成后，再按需自定义。
+              两步跑通完整流程：先搭建项目，再用一条命令克隆网站。
             </p>
           </Reveal>
 
@@ -47,8 +47,8 @@ export function QuickStart() {
                 重要
               </div>
               <p className="mt-2 text-sm leading-relaxed text-foreground/85">
-                请先通过 GitHub 的 Use this template 按钮创建你自己的副本。不要直接克隆本模板仓库来做你的网站项目，也不要把生成的网站通过
-                Pull Request 提交到这里。
+                项目应作为独立工程存放在自己的文件夹里，并移除 origin
+                remote；不要把克隆产物通过 Pull Request 提交回上游模板仓库。
               </p>
             </div>
           </Reveal>
@@ -83,11 +83,7 @@ export function QuickStart() {
             <Separator className="bg-border/60" />
             <Reveal className="py-6">
               <p className="text-sm leading-relaxed text-muted-foreground">
-                大多数受支持的客户端会直接暴露 /clone-website。如果你的客户端通过自然语言触发技能，请输入{' '}
-                <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[13px] text-foreground">
-                  Clone &lt;目标网址&gt; using the clone-website workflow
-                </code>
-                。项目说明位于 AGENTS.md。
+                项目只维护一份可移植技能 <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[13px] text-foreground">.agents/skills/clone-website/</code>：Codex、Cursor 与 OpenCode 直接读取，Claude Code 通过 <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[13px] text-foreground">.claude/commands/clone-website.md</code> 桥接调用。项目说明位于 AGENTS.md。
               </p>
             </Reveal>
           </li>

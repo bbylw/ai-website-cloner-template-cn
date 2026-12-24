@@ -24,8 +24,8 @@ const resources = [
 const community = [
   { label: 'Discord 社区', href: DISCORD_URL },
   { label: 'English README', href: `${REPO_URL}#readme` },
-  { label: '简体中文 README', href: `${REPO_URL}/blob/master/README.zh-CN.md` },
-  { label: '日本語 README', href: `${REPO_URL}/blob/master/README.ja.md` },
+  { label: '更新日志', href: `${REPO_URL}/blob/master/CHANGELOG.md` },
+  { label: '安全策略', href: `${REPO_URL}/blob/master/SECURITY.md` },
 ] as const
 
 export function SiteFooter() {
