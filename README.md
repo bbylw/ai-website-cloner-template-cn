@@ -6,36 +6,21 @@
 
 把目标网址交给你的 AI 编码代理，看它把整个网站重建成一个干净的 Next.js 应用。
 
-**最佳效果使用 [Claude Code](https://docs.anthropic.com/en/docs/claude-code) + Opus 5。同样支持 Codex、Cursor、Gemini 等。**
+**最佳效果使用 [Claude Code](https://docs.anthropic.com/en/docs/claude-code) + Opus 5.5。同样支持 Codex、Cursor、OpenCode。**
 
 [![Use this template](https://img.shields.io/badge/Use_this_template-Create_your_copy-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JCodesMore/ai-website-cloner-template/generate) [![Discord](https://img.shields.io/badge/Join_the_community-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/hrTSX5yTpB)
 
 [快速开始](#quick-start) · [观看演示](#demo) · [支持的平台](#supported-platforms)
 
-<a href="https://github.com/JCodesMore/ai-website-cloner-template/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a> <a href="https://github.com/JCodesMore/ai-website-cloner-template"><img src="https://img.shields.io/github/stars/JCodesMore/ai-website-cloner-template?style=flat" alt="Stars" /></a> <img src="https://img.shields.io/endpoint?url=https://gittokens.rsamf.com/badge/JCodesMore/ai-website-cloner-template" alt="tokens" />
+<a href="https://github.com/JCodesMore/ai-website-cloner-template/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a> <a href="https://github.com/JCodesMore/ai-website-cloner-template"><img src="https://img.shields.io/github/stars/JCodesMore/ai-website-cloner-template?style=flat" alt="Stars" /></a> <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/badges/token-badge.json" alt="tokens" />
 
   <a href="https://trendshift.io/repositories/24302?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-24302" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/24302" alt="JCodesMore%2Fai-website-cloner-template | Trendshift" width="250" height="55" /></a> <a href="https://www.star-history.com/jcodesmore/ai-website-cloner-template/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template&amp;theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template" /><img alt="Star History Global Rank" src="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template" width="216" height="55" /></picture></a>
-
-<br />
-<sub><strong>赞助商</strong></sub>
-<br /><br />
-<a href="https://www.rapidproxy.io/?ref=JCM"><img src="https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/master/docs/assets/sponsors/rapidproxy-banner.png" alt="RapidProxy residential proxy service" width="680" /></a>
-<br />
-<sub>用 9000 万+ 住宅 IP、500MB 免费流量以及不过期带宽，为你的抓取和自动化提供动力。<a href="https://www.rapidproxy.io/?ref=JCM">了解 RapidProxy →</a></sub>
-<br /><br />
-<a href="https://www.atlascloud.ai/?utm_source=github&amp;utm_medium=sponsor&amp;utm_campaign=ai-website-cloner-template">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/master/docs/assets/sponsors/atlas-cloud-logo-white.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/master/docs/assets/sponsors/atlas-cloud-logo.svg" />
-    <img src="https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/master/docs/assets/sponsors/atlas-cloud-logo.svg" alt="Atlas Cloud" width="240" />
-  </picture>
-</a>
-<br />
-<sub>通过一个 API 生成 AI 图像、视频、音频和 3D 素材。<a href="https://www.atlascloud.ai/?utm_source=github&amp;utm_medium=sponsor&amp;utm_campaign=ai-website-cloner-template">了解 Atlas Cloud →</a></sub>
 
 </div>
 
 ---
+
+> 本文同步自上游 [AI Website Cloner Template](https://github.com/JCodesMore/ai-website-cloner-template) 的官方 README（v0.6.2）。本仓库同时提供简体中文社区落地页，站点文案与模板资产随上游更新。
 
 <a id="demo"></a>
 
@@ -49,62 +34,44 @@
 
 ## 快速开始
 
-> **重要：** 请先通过 GitHub 的 **Use this template（使用此模板）** 按钮创建你自己的副本。不要直接克隆本模板仓库来做你的网站项目，也不要把生成的网站通过 Pull Request 提交到这里。
+### 1. 搭建项目
 
-1. **基于本模板创建你自己的仓库**
+**推荐方式：直接让你的代理完成。** 把下面这段粘贴到 Codex、Claude Code 或你常用的编码代理中：
 
-   在本项目的 GitHub 页面，点击 **Use this template（使用此模板）**，然后点击 **Create a new repository（创建新仓库）**。
+```text
+Set up https://github.com/JCodesMore/ai-website-cloner-template
+as a standalone project in a new folder on my computer.
+Ask me where to put it. Clone the repository, remove its origin remote,
+install dependencies, and run npm run check. Leave it ready for me
+to clone a website.
+```
 
-   给你的新仓库起一个名字，选择公开或私有，然后点击 **Create repository（创建仓库）**。如果 GitHub 出现 **Include all branches（包含所有分支）** 选项，可以保持关闭。
+**或者自己创建 GitHub 仓库：**
 
-   这样你就拥有了一个独立的工作项目，你的网站改动会保留在你自己的账号里，而不会回流到主模板。
+[![Use this template](https://img.shields.io/badge/Use_this_template-Create_your_copy-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JCodesMore/ai-website-cloner-template/generate)
 
-2. **在电脑上打开你的新仓库**
+给它起个名字，点击 **Create repository（创建仓库）**。然后把新仓库的链接交给你的代理，让它克隆到本地、安装依赖并运行 `npm run check`。
 
-   GitHub 创建副本后，打开那个新仓库。点击 **Code（代码）**，用你喜欢的编码工具打开或克隆新仓库。
+### 2. 克隆网站
 
-   如果你使用终端，命令大致如下：
+在启用了浏览器访问能力的代理中打开项目。在 Claude Code 或 Cursor 中运行：
 
-   ```bash
-   git clone https://github.com/YOUR-USERNAME/YOUR-NEW-REPOSITORY.git
-   cd YOUR-NEW-REPOSITORY
-   ```
+```text
+/clone-website https://example.com
+```
 
-3. **安装依赖**
-   ```bash
-   npm install
-   ```
-4. **启动你的 AI 代理** —— 推荐使用 Claude Code：
-   ```bash
-   claude --chrome
-   ```
-5. **运行技能**：
-   ```
-   /clone-website <目标网址1> [<目标网址2> ...]
-   ```
-6. **自定义**（可选）—— 基础克隆构建完成后，按需修改
-
-> 大多数受支持的客户端会直接暴露 `/clone-website`。如果你的客户端是通过自然语言请求来触发技能，请输入 `Clone <目标网址> using the clone-website workflow`。项目说明位于 `AGENTS.md`。
+把网址替换成你想重建的网站。构建完成后，可以继续让代理按需调整。
 
 <a id="supported-platforms"></a>
 
 ## 支持的平台
 
-| 代理                                                          | 状态                       |
-| ------------------------------------------------------------- | -------------------------- |
-| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | **推荐** —— Opus 5         |
-| [Codex CLI](https://github.com/openai/codex)                  | 支持                       |
-| [OpenCode](https://opencode.ai/)                              | 支持                       |
-| [GitHub Copilot](https://github.com/features/copilot)         | 支持                       |
-| [Kiro](https://kiro.dev/)                                    | 支持                       |
-| [Cursor](https://cursor.com/)                                 | 支持                       |
-| [Windsurf](https://codeium.com/windsurf)                      | 支持                       |
-| [Gemini CLI](https://github.com/google-gemini/gemini-cli)     | 支持                       |
-| [Cline](https://github.com/cline/cline)                       | 支持                       |
-| [Roo Code](https://github.com/RooCodeInc/Roo-Code)            | 支持                       |
-| [Continue](https://continue.dev/)                             | 支持                       |
-| [Amazon Q](https://aws.amazon.com/q/developer/)               | 支持                       |
-| [Augment Code](https://www.augmentcode.com/)                  | 支持                       |
+| 代理 | 状态 |
+| --- | --- |
+| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | **推荐** —— Opus 5.5 |
+| [Codex CLI](https://github.com/openai/codex) | 支持 |
+| [OpenCode](https://opencode.ai/) | 支持 |
+| [Cursor](https://cursor.com/) | 支持 |
 
 ## 前置要求
 
@@ -114,29 +81,20 @@
 ## 技术栈
 
 - **Next.js 16** —— App Router，React 19，TypeScript strict 严格模式
-- **shadcn/ui** —— Radix 原语 + Tailwind CSS v4
+- **shadcn/ui** —— Base UI 原语 + Tailwind CSS v4
 - **Tailwind CSS v4** —— oklch 设计令牌
 - **Lucide React** —— 默认图标（克隆过程中会被提取出的 SVG 替换）
 
 ## 工作原理
 
-`/clone-website` 技能运行一个多阶段流水线：
+`/clone-website` 技能遵循四个步骤：
 
-```mermaid
-flowchart LR
-    P1["1. 侦察"] --> P2["2. 基础搭建"]
-    P2 --> P3["3. 组件规范"]
-    P3 --> P4["4. 并行构建"]
-    P4 --> P5["5. 组装与 QA"]
-```
+1. **映射（Map）** —— 把源网址映射到本地路由，并保留已有工作成果。
+2. **观察（Observe）** —— 检查桌面与移动端页面，提取真实资源与字体，并覆盖不同状态；把每一次观察都视为一条「规则」的样本，通过改变视口宽高、输入与状态找出驱动变化的真正原因，使用源站实际加载的文件而非同名替代品。
+3. **构建（Build）** —— 先建立页面级行为与共享组件（每个组件覆盖全部观察到的状态），再实现内容完整的区块与可工作的交互；独立页面或区块可并行分派，同时保留真实的外链目标。
+4. **比对（Compare）** —— 在相同视口、滚动位置与状态下打开源站与本地页面，先修最明显的几何、缺失层级、排版与资源裁切差异，再打磨间距与动效；用真实输入走一遍完整交互流程，最后运行生产构建检查。
 
-1. **侦察** —— 截图、提取设计令牌、交互扫描（滚动、点击、悬停、响应式）
-2. **基础搭建** —— 更新字体、颜色、全局样式，下载所有资源
-3. **组件规范** —— 写出详细的规范文件（`docs/research/components/`），包含精确的 computed CSS 值、状态、行为和内容
-4. **并行构建** —— 在 git worktrees 中分派构建代理，每个区块/组件一个
-5. **组装与 QA** —— 合并 worktrees，接入页面，对原站运行视觉差异比对
-
-每个构建代理都会内联收到完整的组件规范 —— 精确的 `getComputedStyle()` 值、交互模型、多状态内容、响应式断点和资源路径。无需猜测。
+Framer 页面与动效站点有专门的检查参考，覆盖响应式变体、媒体、吸顶场景以及滚动/时间驱动的动画。资源提取优先采用直接 HTTP 或资源工具，外观与行为以浏览器比对为准。交付内容包括路由映射、运行说明、对比截图以及仍存在的差异。
 
 ## 使用场景
 
@@ -157,37 +115,31 @@ src/
   app/              # Next.js 路由
   components/       # React 组件
     ui/             # shadcn/ui 原语
-    icons.tsx       # 提取出的 SVG 图标
+    sites/<site>/   # 源站专属组件与提取出的 SVG
   lib/utils.ts      # cn() 工具函数
   types/            # TypeScript 接口
   hooks/            # 自定义 React hooks
 public/
-  images/           # 从目标站点下载的图片
-  videos/           # 从目标站点下载的视频
-  seo/              # Favicon、OG 图
+  sites/<site>/     # 源站专属图片、字体、视频与其他资源
 docs/
-  research/         # 提取输出与组件规范
+  research/<site>/  # 页面简报、资源映射与检查证据
   design-references/ # 截图
-scripts/
-  sync-agent-rules.sh  # 重新生成代理指令文件
-  sync-skills.mjs      # 为所有平台重新生成 /clone-website
-.kiro/skills/          # 生成的 Kiro 工作区技能
-.cline/skills/         # 生成的 Cline 工作区技能
-.roo/skills/           # 生成的 Roo Code 工作区技能
-.roo/commands/         # 生成的 Roo Code 斜杠命令
+.agents/skills/
+  clone-website/    # canonical 技能与按需检查参考
+.claude/commands/
+  clone-website.md  # 精简的 Claude Code 桥接
 AGENTS.md           # 代理指令（单一事实来源）
 CLAUDE.md           # Claude Code 配置（导入 AGENTS.md）
-GEMINI.md           # Gemini CLI 配置（导入 AGENTS.md）
 ```
 
 ## 命令
 
 ```bash
-npm run dev    # 启动开发服务器
-npm run build  # 生产构建
-npm run lint   # ESLint 检查
+npm run dev       # 启动开发服务器
+npm run build     # 生产构建
+npm run lint      # ESLint 检查
 npm run typecheck # TypeScript 检查
-npm run check  # 运行 lint + typecheck + build
+npm run check     # 运行 lint + typecheck + build
 ```
 
 ### 如果使用 docker
@@ -197,23 +149,19 @@ docker compose up app --build # 构建并运行应用
 docker compose up dev --build # 在 3001 端口以开发模式运行应用
 ```
 
-## 更新以适配其他平台
+## 代理支持
 
-两个“单一事实来源”文件驱动了所有平台的支持。修改源头文件，然后运行同步脚本：
-
-| 内容                   | 事实来源                                | 同步命令                           |
-| ---------------------- | --------------------------------------- | ---------------------------------- |
-| 项目指令               | `AGENTS.md`                             | `bash scripts/sync-agent-rules.sh` |
-| `/clone-website` 技能  | `.claude/skills/clone-website/SKILL.md` | `node scripts/sync-skills.mjs`     |
-
-每个脚本都会自动重新生成对应平台的副本。原生直接读取源文件的代理无需重新生成。
+项目只维护一份可移植的 Agent Skill：`.agents/skills/clone-website/`。Codex、Cursor 和 OpenCode 直接读取它。Claude Code 通过 `.claude/commands/clone-website.md` 这个轻量命令桥接转发调用与参数，不会向其他代理暴露重复的技能副本。
 
 ## Star 历史
 
-![Star 历史图表](https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/master/docs/assets/star-history.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/charts/star-history-dark.svg" />
+  <img alt="Star History Chart" src="https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/charts/star-history.svg" />
+</picture>
 
 ## 许可证
 
 MIT
 
-<sub>翻译版本：<a href="https://github.com/JCodesMore/ai-website-cloner-template/blob/master/README.ja.md">日本語</a> · <a href="https://github.com/JCodesMore/ai-website-cloner-template/blob/master/README.zh-CN.md">简体中文</a></sub>
+<sub>中文落地页：[ai-website-cloner-template-cn](https://github.com/bbylw/ai-website-cloner-template-cn) · [English README](https://github.com/JCodesMore/ai-website-cloner-template#readme)</sub>

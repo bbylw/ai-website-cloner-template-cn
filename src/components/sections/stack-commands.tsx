@@ -18,8 +18,8 @@ export function StackCommands() {
             技术栈与命令
           </h2>
           <p className="mt-4 max-w-[65ch] leading-relaxed text-muted-foreground">
-            模板开箱即用：Next.js 16 + shadcn/ui + Tailwind v4。你只需要
-            Node.js 24+ 和一个 AI 编码代理。
+            模板开箱即用：Next.js 16 + shadcn/ui（Base UI 原语）+ Tailwind
+            v4。你只需要 Node.js 24+ 和一个 AI 编码代理。
           </p>
         </Reveal>
 

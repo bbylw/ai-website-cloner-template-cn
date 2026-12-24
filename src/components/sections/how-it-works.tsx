@@ -17,7 +17,7 @@ export function HowItWorks() {
             工作原理
           </h2>
           <p className="mt-4 max-w-[65ch] leading-relaxed text-muted-foreground">
-            /clone-website 技能运行一个五阶段流水线。
+            /clone-website 技能遵循四个步骤。
           </p>
         </Reveal>
 
@@ -73,8 +73,8 @@ export function HowItWorks() {
               strokeWidth={1.75}
               aria-hidden
             />
-            每个构建代理都会内联收到完整的组件规范：精确的 getComputedStyle()
-            值、交互模型、多状态内容、响应式断点和资源路径。无需猜测。
+            使用源站实际加载的字体、图片、SVG 与文本，配合 Framer
+            与动效站点的专项检查参考；交付包含路由映射、运行说明、桌面/移动端对比截图与仍存在的差异。
           </p>
         </Reveal>
       </div>

@@ -1,4 +1,4 @@
-import { Boxes, FileText, GitBranch, Paintbrush, ScanSearch } from 'lucide-react'
+import { Blocks, GitCompareArrows, Map, ScanSearch } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 export const REPO_URL = 'https://github.com/JCodesMore/ai-website-cloner-template'
@@ -26,40 +26,23 @@ export type QuickStartStep = {
 
 export const quickStartSteps: QuickStartStep[] = [
   {
-    title: '创建你自己的仓库副本',
-    desc: '在本项目的 GitHub 页面点击 Use this template，再点击 Create a new repository。给新仓库起名，选择公开或私有。改动会保留在你自己的账号里，不会回流到主模板。',
+    title: '让代理搭建项目（推荐）',
+    desc: '把下面这段提示词粘贴到 Codex、Claude Code 或你常用的编码代理中，它会克隆仓库、移除 origin、安装依赖并运行检查。',
+    command:
+      'Set up https://github.com/JCodesMore/ai-website-cloner-template\nas a standalone project in a new folder on my computer.\nAsk me where to put it. Clone the repository, remove its origin remote,\ninstall dependencies, and run npm run check. Leave it ready for me\nto clone a website.',
+    lang: 'text',
+  },
+  {
+    title: '或自己创建 GitHub 仓库',
+    desc: '点击 Use this template 创建你自己的副本，起名后点击 Create repository。再把新仓库链接交给代理，让它克隆到本地、安装依赖并运行 npm run check。',
     command: TEMPLATE_URL,
     lang: 'url',
   },
   {
-    title: '在电脑上打开你的新仓库',
-    desc: 'GitHub 创建副本后，点击 Code，用你喜欢的编码工具打开或克隆新仓库。如果使用终端，命令大致如下。',
-    command:
-      'git clone https://github.com/YOUR-USERNAME/YOUR-NEW-REPOSITORY.git\ncd YOUR-NEW-REPOSITORY',
-    lang: 'bash',
-  },
-  {
-    title: '安装依赖',
-    desc: '进入项目目录后，安装全部依赖。',
-    command: 'npm install',
-    lang: 'bash',
-  },
-  {
-    title: '启动你的 AI 代理',
-    desc: '推荐使用 Claude Code（Opus 5 效果最佳）。',
-    command: 'claude --chrome',
-    lang: 'bash',
-  },
-  {
-    title: '运行技能',
-    desc: '把目标网址交给代理，支持一次传入多个网址。',
-    command: '/clone-website <目标网址1> [<目标网址2> ...]',
+    title: '运行技能，克隆网站',
+    desc: '在启用浏览器访问能力的代理中打开项目，运行下方命令。把网址替换成你想重建的网站；构建完成后，可继续让代理按需调整。',
+    command: '/clone-website https://example.com',
     lang: 'skill',
-  },
-  {
-    title: '自定义（可选）',
-    desc: '基础克隆构建完成后，按你的需求继续修改。',
-    lang: 'none',
   },
 ]
 
@@ -79,36 +62,7 @@ export const agents: Agent[] = [
   },
   { name: 'Codex CLI', icon: 'openai', url: 'https://github.com/openai/codex' },
   { name: 'OpenCode', icon: 'opencode', url: 'https://opencode.ai/' },
-  {
-    name: 'GitHub Copilot',
-    icon: 'githubcopilot',
-    url: 'https://github.com/features/copilot',
-  },
-  { name: 'Kiro', icon: 'kiro', url: 'https://kiro.dev/' },
   { name: 'Cursor', icon: 'cursor', url: 'https://cursor.com/' },
-  { name: 'Windsurf', icon: 'windsurf', url: 'https://codeium.com/windsurf' },
-  {
-    name: 'Gemini CLI',
-    icon: 'googlegemini',
-    url: 'https://github.com/google-gemini/gemini-cli',
-  },
-  { name: 'Cline', icon: 'cline', url: 'https://github.com/cline/cline' },
-  {
-    name: 'Roo Code',
-    icon: 'roocode',
-    url: 'https://github.com/RooCodeInc/Roo-Code',
-  },
-  { name: 'Continue', icon: 'continue', url: 'https://continue.dev/' },
-  {
-    name: 'Amazon Q',
-    icon: 'amazonq',
-    url: 'https://aws.amazon.com/q/developer/',
-  },
-  {
-    name: 'Augment Code',
-    icon: 'augmentcode',
-    url: 'https://www.augmentcode.com/',
-  },
 ]
 
 export type StackItem = {
@@ -123,7 +77,11 @@ export const stackItems: StackItem[] = [
     icon: 'nextdotjs',
     desc: 'App Router，React 19，TypeScript strict 严格模式',
   },
-  { name: 'shadcn/ui', icon: 'shadcnui', desc: 'Radix 原语 + Tailwind CSS v4' },
+  {
+    name: 'shadcn/ui',
+    icon: 'shadcnui',
+    desc: 'Base UI 原语 + Tailwind CSS v4',
+  },
   { name: 'Tailwind CSS v4', icon: 'tailwindcss', desc: 'oklch 设计令牌' },
   {
     name: 'Lucide React',
@@ -136,20 +94,21 @@ export const projectTree = `src/
   app/              # Next.js 路由
   components/       # React 组件
     ui/             # shadcn/ui 原语
-    icons.tsx       # 提取出的 SVG 图标
+    sites/<site>/   # 源站专属组件与提取出的 SVG
   lib/utils.ts      # cn() 工具函数
   types/            # TypeScript 接口
   hooks/            # 自定义 React hooks
 public/
-  images/           # 从目标站点下载的图片
-  videos/           # 从目标站点下载的视频
-  seo/              # Favicon、OG 图
+  sites/<site>/     # 图片、字体、视频等资源
 docs/
-  research/         # 提取输出与组件规范
+  research/<site>/  # 页面简报、资源映射与检查证据
   design-references/# 截图
+.agents/skills/
+  clone-website/    # canonical 技能与检查参考
+.claude/commands/
+  clone-website.md  # Claude Code 薄桥接
 AGENTS.md           # 代理指令（单一事实来源）
-CLAUDE.md           # Claude Code 配置（导入 AGENTS.md）
-GEMINI.md           # Gemini CLI 配置（导入 AGENTS.md）`
+CLAUDE.md           # Claude Code 配置（导入 AGENTS.md）`
 
 export const localCommands = `npm run dev       # 启动开发服务器
 npm run build     # 生产构建
@@ -163,7 +122,6 @@ docker compose up dev --build # 在 3001 端口以开发模式运行应用`
 export const prerequisites = [
   'Node.js 24 或更高版本',
   '一个 AI 编码代理（见下方支持的平台）',
-  '目标网站的公开网址',
 ] as const
 
 export type PipelineStage = {
@@ -174,29 +132,24 @@ export type PipelineStage = {
 
 export const pipelineStages: PipelineStage[] = [
   {
-    name: '侦察',
+    name: '映射',
+    icon: Map,
+    desc: '把源网址映射到本地路由，明确每个页面拥有的文件，并保留已有工作成果。',
+  },
+  {
+    name: '观察',
     icon: ScanSearch,
-    desc: '截图、提取设计令牌、交互扫描（滚动、点击、悬停、响应式）',
+    desc: '检查桌面与移动端、真实资源与字体及不同状态；把每次观察视为一条规则的样本，改变宽高、输入与状态找出驱动变化的真正原因。',
   },
   {
-    name: '基础搭建',
-    icon: Paintbrush,
-    desc: '更新字体、颜色、全局样式，下载所有资源',
+    name: '构建',
+    icon: Blocks,
+    desc: '先建立字体、全局样式与覆盖所有状态的共享组件，再用真实内容与资源实现完整区块和可工作的交互。',
   },
   {
-    name: '组件规范',
-    icon: FileText,
-    desc: '写出详细的规范文件（docs/research/components/），包含精确的 computed CSS 值、状态、行为和内容',
-  },
-  {
-    name: '并行构建',
-    icon: GitBranch,
-    desc: '在 git worktrees 中分派构建代理，每个区块或组件一个',
-  },
-  {
-    name: '组装与 QA',
-    icon: Boxes,
-    desc: '合并 worktrees，接入页面，对原站运行视觉差异比对',
+    name: '比对与修复',
+    icon: GitCompareArrows,
+    desc: '在相同视口、滚动位置与状态下并排比对，先修几何、缺失层级与排版，再打磨间距与动效，最后跑生产构建检查。',
   },
 ]
 

@@ -11,12 +11,12 @@ export function Platforms() {
           支持的平台
         </h2>
         <p className="mt-4 max-w-[65ch] leading-relaxed text-muted-foreground">
-          最佳效果使用 Claude Code + Opus 5。同样支持 Codex、Cursor、Gemini
-          等主流编码代理。
+          最佳效果使用 Claude Code + Opus 5.5。同样支持 Codex CLI、OpenCode 与
+          Cursor。
         </p>
       </Reveal>
 
-      <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {agents.map((agent, i) => (
           <Reveal key={agent.name} delay={Math.min(i * 0.03, 0.2)}>
             <a
@@ -42,7 +42,7 @@ export function Platforms() {
                 {/* 两分支等高，卡片内的行数不一致时也不会错行 */}
                 {agent.recommended ? (
                   <Badge className="min-h-5 bg-primary text-primary-foreground">
-                    推荐 · Opus 5
+                    推荐 · Opus 5.5
                   </Badge>
                 ) : (
                   <span className="flex min-h-5 items-center font-mono text-xs text-muted-foreground">
